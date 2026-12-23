@@ -18,6 +18,8 @@ jobs:
           DOMAIN="github.com"
           git clone --depth 1 "${PROTO}://${DOMAIN}/ByNameModding/BNM-Android.git" BNM
           git clone --depth 1 "${PROTO}://${DOMAIN}/jmpews/Dobby.git" Dobby
+          rm -rf Dobby/.git
+
           python3 -c 'import pathlib; [p.write_text(p.read_text(errors="ignore").replace("@PAGEOFF", ":lo12:").replace("@PAGE", "")) for p in pathlib.Path("Dobby").rglob("*") if p.is_file()]'
 
       - name: Set up Python
