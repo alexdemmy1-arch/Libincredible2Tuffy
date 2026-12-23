@@ -12,6 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Clone BNM and Dobby
+        run: |
+          git clone --depth 1 https://github.com BNM
+          git clone --depth 1 https://github.com Dobby
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -35,3 +40,5 @@ jobs:
         with:
           name: libIncredibleMenu
           path: build/**/*.so
+
+
