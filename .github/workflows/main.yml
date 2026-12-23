@@ -14,8 +14,10 @@ jobs:
 
       - name: Clone BNM and Dobby
         run: |
-          git clone --depth 1 https://github.com BNM
-          git clone --depth 1 https://github.com Dobby
+        git clone --depth 1 "${HOST}/ByNameModding/BNM-Android.git" BNM
+          git clone --depth 1 "${HOST}/jmpews/Dobby.git" Dobby
+
+          
 
       - name: Set up Python
         uses: actions/setup-python@v5
