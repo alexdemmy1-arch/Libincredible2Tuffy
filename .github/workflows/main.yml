@@ -17,7 +17,8 @@ jobs:
           PROTO="https"
           DOMAIN="github.com"
           git clone --depth 1 "${PROTO}://${DOMAIN}/ByNameModding/BNM-Android.git" BNM
-          git clone --depth 1 "${PROTO}://${DOMAIN}/jmpews/Dobby.git" Dobby
+          git clone "${PROTO}://${DOMAIN}/jmpews/Dobby.git" Dobby
+          cd Dobby && git checkout 2a47d64 && cd ..
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,6 +35,8 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$NDK_PATH/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-29 \
+            -DDOBBY_BUILD_EXAMPLE=OFF \
+            -DDOBBY_BUILD_TEST=OFF \
             -DCMAKE_BUILD_TYPE=Release
           cmake --build build --config Release
 
@@ -42,4 +45,3 @@ jobs:
         with:
           name: libIncredibleMenu
           path: build/**/*.so
-
