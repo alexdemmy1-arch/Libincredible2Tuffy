@@ -14,10 +14,10 @@ jobs:
 
       - name: Clone BNM and Dobby
         run: |
-        git clone --depth 1 "${HOST}/ByNameModding/BNM-Android.git" BNM
-          git clone --depth 1 "${HOST}/jmpews/Dobby.git" Dobby
-
-          
+          PROTO="https"
+          DOMAIN="github.com"
+          git clone --depth 1 "${PROTO}://${DOMAIN}/ByNameModding/BNM-Android.git" BNM
+          git clone --depth 1 "${PROTO}://${DOMAIN}/jmpews/Dobby.git" Dobby
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -42,3 +42,4 @@ jobs:
         with:
           name: libIncredibleMenu
           path: build/**/*.so
+
